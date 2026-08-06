@@ -1,0 +1,7 @@
+flwr[simulation]>=1.5.0
+torch
+torchvision
+opacus
+google-genai
+python-dotenv
+numpy

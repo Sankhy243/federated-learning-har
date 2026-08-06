@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "har-federated-dp"
+version = "1.0.0"
+description = "Federated HAR using Opacus Differential Privacy and Gemini LLM LR Optimization"
+dependencies = [
+    "flwr>=1.8.0",
+    "torch",
+    "opacus",
+    "google-genai",
+    "python-dotenv",
+    "numpy",
+]
+
+[tool.hatch.build]
+exclude = [
+  "venv",
+  "data",
+]
+
+[tool.flwr.app]
+publisher = "iot-lab"
+
+[tool.flwr.app.components]
+clientapp = "client:app"
+serverapp = "server:app"
+
+[tool.flwr.app.config]
+num-server-rounds = 5
+num-partitions = 3
+learning-rate = 0.01
+
+
+#######################################################################
+# CONFIGURATION MIGRATION NOTICE:
+#
+# What was previously called "federation config" for SuperLink
+# connections in pyproject.toml has been renamed and moved.
+#
+# These settings are now **SuperLink connection configuration**
+# and are defined in the Flower configuration file.
+#
+# The entries below are commented out intentionally and are kept
+# only as a migration reference.
+#
+# Docs: https://flower.ai/docs/framework/ref-flower-configuration.html
+#######################################################################
+
+# [tool.flwr.federations]
+# default = "local-simulation"
+
+# [tool.flwr.federations.local-simulation]
+# options.num-supernodes = 3
+# options.backend = "process"
