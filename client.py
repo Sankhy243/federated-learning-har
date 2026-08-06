@@ -95,7 +95,7 @@ class IoTClient(NumPyClient):
 def client_fn(context: Context) -> fl.client.Client:
     """Factory function initializing client based on context node configuration."""
     partition_id = context.node_config.get("partition-id", 0)
-    num_partitions = context.run_config.get("num-partitions", 3)
+    num_partitions = context.run_config.get("num-partitions",10)
     learning_rate = context.run_config.get("learning-rate", 0.01)
 
     # Unpack the tuple returned by dataset.py

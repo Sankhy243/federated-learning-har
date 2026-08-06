@@ -66,7 +66,7 @@ def load_har_data(extract_dir, train=True):
         
     return X, np.array(y)
 
-def get_dataloaders(num_clients=3, batch_size=32):
+def get_dataloaders(num_clients=10, batch_size=32):
     extract_dir = download_and_extract()
     
     X_train, y_train = load_har_data(extract_dir, train=True)

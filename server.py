@@ -73,7 +73,7 @@ def get_evaluate_fn(num_clients: int):
 
 def server_fn(context: Context) -> ServerAppComponents:
     num_rounds = context.run_config.get("num-server-rounds", 5)
-    num_partitions = context.run_config.get("num-partitions", 3)
+    num_partitions = context.run_config.get("num-partitions", 10)
     
     init_model = HAR_LSTM()
     if not ModuleValidator.is_valid(init_model):
